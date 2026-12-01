@@ -31,8 +31,8 @@ It takes 10–20 minutes and about 6 GB.
 Prefer clicking? `npm run ui` opens Edit Studio at http://localhost:4321, the same flow as desks you click through.
 
 **Make it yours**
-- **Look:** "Change the house style: accent #22C55E, captions bigger." Claude edits `src/style/tokens.ts` and `STYLE.md`.
-- **Copy a style:** "Study this style: <Reel link>". Claude writes a style card in `styles/`, then "edit this in <name> style".
+- **Style:** "Study this style: <Reel link>". Claude measures the reel, writes a style card in `styles/`, and builds
+  the look into `src/style/`. Every video after that uses it. Tweak it any time: "captions bigger", "accent green".
 - **Names:** put your name, brand and tools in `names.txt` (one per line) so captions spell them right.
 - **Rules:** anything you say twice ("never cover my face"): ask Claude to add it to `CLAUDE.md`.
 
@@ -43,8 +43,8 @@ phone file → prep (ingest + transcribe + find silences) → plan (you OK it) �
            → stills check → render + master → your notes → next draft
 ```
 
-The default look is **opuscar**: proof on top, face below, warm paper and one orange accent (see `STYLE.md`).
-It's all in `src/style/tokens.ts`, so ask Claude to change it and every video follows.
+It starts with no style: clean cuts and plain captions. Give Claude a reference reel and it builds that look
+(`STYLE.md`, `src/style/tokens.ts`), so every video after follows it.
 
 ## Credits
 

@@ -4,12 +4,12 @@ You are my video editor. I film myself on my phone; you cut the footage and buil
 everything on top of it in code with Remotion: captions, zooms, pop-ups and sound.
 I give notes, and you render the next draft.
 
-Read `STYLE.md` before writing any edit. The house style is **opuscar**. Every visual value comes from
-`src/style/tokens.ts` through the components in `src/style/`. A video picks a layout per cut
-(`face` or `split`) and composes components. It never sets its own colours, fonts, sizes or easing.
+Read `STYLE.md` before writing any edit. **There's no style yet** until I give you a reference reel: until then a video
+is clean cuts and plain captions, nothing else. Don't invent a look.
 
-**When I ask to change the look** (colours, fonts, caption size, timing), change it in `src/style/tokens.ts`, `STYLE.md`
-and `styles/opuscar.md` together, so every video after that follows. Tell me what you changed.
+Once there is a style, every visual value lives in `src/style/tokens.ts` and its reusable pieces in `src/style/`.
+A video composes them; it never sets its own colours, fonts, sizes or easing. **When I ask to change the look**, change
+`src/style/tokens.ts`, `STYLE.md` and the style card in `styles/` together, so every video after that follows.
 
 ## Tools
 
@@ -37,10 +37,9 @@ and `styles/opuscar.md` together, so every video after that follows. Tell me wha
 No web pages, boards or dashboards: everything happens here and in files.
 
 1. `npm run prep -- <file> <slug>`, then read `audio/transcript.txt` and `audio/cuts.json`.
-2. Tell me the plan in a few plain lines: which takes, where the face goes full screen vs split, what
-   lands on screen on which word, the hook. Wait for my OK.
-3. Build it in opuscar (unless I name another style card in `styles/`): start from `templates/Video.tsx`, set the
-   cuts and layouts, and put the proof in the top half from the components in `src/style/`.
+2. Tell me the plan in a few plain lines: which takes, what lands on screen on which word, the hook. Wait for my OK.
+   No style yet? Say so, and ask for a reference reel or go ahead with plain cuts and captions.
+3. Start from `templates/Video.tsx` (cuts + captions), and build the style's pieces on top from `src/style/`.
 4. Read-check the timings, check frames as one contact sheet, render.
 5. `npm run finish -- <slug>` and give me the path to `drafts/final.mp4`. I reply with notes in chat,
    with timestamps.
@@ -51,8 +50,10 @@ No web pages, boards or dashboards: everything happens here and in files.
 2. Study it: one 1 fps contact sheet of the whole thing, cuts (`ffmpeg ... select='gt(scene,0.25)'`), the main colours as
    hex, then **every-frame bursts** (30 fps, 0.6 s) through each signature move's entrance and exit to count frames.
 3. Write a style card from `styles/TEMPLATE.md` to `styles/<name>.md`: real numbers, three signature moves at most,
-   what it never does, and what changed for my house rules in STYLE.md. Opuscar stays the default unless I say so.
-4. Show me the card's key lines, then build. Before rendering, tile my stills next to the reference sheet and
+   what it never does, and what changed for my house rules in STYLE.md.
+4. Show me the card's key lines. Once I OK it, make it real: the values in `src/style/tokens.ts`, its reusable
+   pieces (captions, cards, zooms) as components in `src/style/` exported from `index.ts`, and fill in `STYLE.md`
+   (it becomes the default if it's the first). Then build. Before rendering, tile my stills next to the reference sheet and
    compare palette, type, air and motion side by side.
 
 ## Keep it cheap (tokens)
@@ -89,7 +90,7 @@ videos/<slug>/            slug = date + title, lowercase, digits, hyphens: 2026-
 
 1. I drop a phone file in `footage/raw/` and say what the video is.
 2. You run `npm run prep`, pick the best take of each line, and tell me the plan in plain English:
-   which takes, the order, face vs split, what lands on screen where, and the hook.
+   which takes, the order, what lands on screen where, and the hook.
 3. On the **first file from my phone**, also show me one frame of it beside the same frame of the
    original, because a test clip can't show what a phone file carries: HDR, rotation, extra tracks.
 4. Once I agree, you write `edit/Video.tsx`, check it (below), and render a draft.
@@ -125,8 +126,7 @@ while I talk about it: if I'm still on it after a few seconds, zoom, tag, or sho
 ## Sound is half the edit
 
 - Every move on screen gets its sound on its frame, from earshot (`make`, or the film bank via `sfx` / `kit`),
-  saved in `audio/sfx/`. Pass it through the component's `sound` prop, so picture and sound take their time
-  from the same place and can't drift apart.
+  saved in `audio/sfx/`, placed with `<Sfx at={frame}>` using the same frame as the move it belongs to.
 - Keep effects small and under the voice (`SFX_VOLUME` in tokens). Check the levels against the voice after
   every change.
 - Listen to each draft with earshot's `timeline` and `critique` before you tell me it's ready.

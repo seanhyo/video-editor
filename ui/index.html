@@ -217,7 +217,7 @@ const DESKS = [
   { n: "07", name: "Render", who: "The Projectionist", prop: "reel", hair: "#5A3B2B", shirt: "#B79BD6", kinds: ["finish"], say: "Ready when you are. I'll render the draft." },
   { n: "08", name: "Review", who: "You", prop: "play", hair: "#D9A86C", shirt: "#7FC7C0", kinds: [], say: "Watch it. Approve it, or send it back with notes." },
 ];
-const STYLE_SW = { opuscar: "linear-gradient(170deg,#e9e6df,#bfb7a8)" };
+const STYLE_SW = { plain: "linear-gradient(170deg,#f4f4f2,#d8d8d4)" };
 
 // ------------------------------------------------------------------ app state
 let S = null;            // server state
@@ -502,7 +502,7 @@ const PANELS = [
   { // 03 style
     setup: (v) => {
       const cur = ui.form.style ?? v?.studio.style ?? "";
-      return `<div class="styles">${S.styles.map((s) => `<button class="st ${s.name === cur ? "on" : ""}" data-style="${s.name}"><span class="sw" style="background:${STYLE_SW[s.name] || "#ddd"}"></span><span><b>${s.name}${s.name === "opuscar" ? " · default" : ""}</b><span>${esc(s.line.slice(0, 110))}${s.line.length > 110 ? "…" : ""}</span></span><i class="dot"></i></button>`).join("")}</div>
+      return `<div class="styles">${S.styles.map((s) => `<button class="st ${s.name === cur ? "on" : ""}" data-style="${s.name}"><span class="sw" style="background:${STYLE_SW[s.name] || "#ddd"}"></span><span><b>${s.name}${s.name === "plain" ? " · until you have a style" : ""}</b><span>${esc(s.line.slice(0, 110))}${s.line.length > 110 ? "…" : ""}</span></span><i class="dot"></i></button>`).join("")}</div>
         <label class="f" style="margin-top:16px">Reference reel <small>· optional</small></label><input class="in" data-keep="ref" placeholder="https://www.instagram.com/reel/…">`;
     },
     run: (v) => `<button class="btn" data-act="style">Save style${ui.form.style && ui.form.style !== v?.studio.style ? `: ${esc(ui.form.style)}` : ""}</button><button class="btn ghost" style="margin-top:10px" data-act="reference" ${jobBusy() ? "disabled" : ""}>Fetch reference</button><p class="hint">References save to references/ for the Editor to study.</p>`,
@@ -537,7 +537,7 @@ const PANELS = [
     setup: (v) => `<label class="f">Notes for the Editor</label><textarea class="in" data-keep="note" placeholder="make the hook faster, and hold the cube longer at the end">${esc(v?.studio.sendBackNote || "")}</textarea>
       <label class="f">Looking at</label>${v ? sel("draft", ["(no draft)", ...vdrafts(v).map((d) => d.name).reverse()], vdrafts(v).at(-1)?.name) : ""}
       <label class="cb"><input type="checkbox" data-keep="fresh"> Start a new conversation${v?.session ? "" : " (none yet)"}</label>
-      <p class="hint">Style: ${esc(v?.studio.style || "opuscar")} · change it at desk 03</p>`,
+      <p class="hint">Style: ${esc(v?.studio.style || "plain")} · change it at desk 03</p>`,
     run: (v) => runBtn("Send to the Editor  ⌘↵", "claude"),
   },
   { // 06 check
@@ -618,7 +618,7 @@ async function act(a, el) {
       const note = val("note");
       if (!note) throw new Error("Write a note for the Editor first.");
       const draft = val("draft");
-      await post("/api/job", { kind: "claude", slug: v.slug, note, style: v.studio.style || "opuscar", draft: draft && draft !== "(no draft)" ? draft : "", fresh: !!document.querySelector('#desk [data-keep="fresh"]')?.checked });
+      await post("/api/job", { kind: "claude", slug: v.slug, note, style: v.studio.style || "plain", draft: draft && draft !== "(no draft)" ? draft : "", fresh: !!document.querySelector('#desk [data-keep="fresh"]')?.checked });
       ui.form.note = ""; ui.form.fresh = false;
     } else if (a === "still") {
       const comp = val("comp"); save("comp:" + v.slug, comp);

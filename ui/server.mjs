@@ -15,7 +15,7 @@ const VIDEOS = path.join(ROOT, "videos");
 mkdirSync(VIDEOS, { recursive: true });
 const SLUG = /^[a-z0-9][a-z0-9-]{2,80}$/;
 const NAME = /^[a-z0-9][a-z0-9-]{0,40}$/;
-const STYLES = existsSync(path.join(ROOT, "styles")) ? readdirSync(path.join(ROOT, "styles")).filter((f) => f.endsWith(".md") && f !== "TEMPLATE.md").map((f) => f.slice(0, -3)) : [];
+const STYLES = ["plain", ...(existsSync(path.join(ROOT, "styles")) ? readdirSync(path.join(ROOT, "styles")).filter((f) => f.endsWith(".md") && f !== "TEMPLATE.md").map((f) => f.slice(0, -3)) : [])];
 const UPLOADS = path.join(ROOT, ".studio-uploads");
 
 // ------------------------------------------------------------------ state
@@ -139,6 +139,7 @@ function state() {
     .reverse();
   const styles = STYLES.map((s) => {
     const f = path.join(ROOT, "styles", `${s}.md`);
+    if (s === "plain") return { name: s, line: "Clean cuts and plain captions. Fetch a reference reel below to make a style." };
     const md = existsSync(f) ? readFileSync(f, "utf8") : "";
     return { name: s, line: (md.match(/\*\*In one sentence:\*\*\s*([\s\S]+?)(\n\s*\n|\n\*\*|$)/)?.[1] || "").replace(/\s+/g, " ").trim() };
   });
@@ -266,7 +267,7 @@ const JOBS = {
     const sessFile = path.join(VIDEOS, slug || "", ".studio-session");
     const resume = !fresh && slug && existsSync(sessFile) ? readFileSync(sessFile, "utf8").trim() : null;
     const ctx = slug
-      ? `Video: videos/${slug}.${style ? ` Style: ${style}${style === "opuscar" ? " (the default)" : ""}.` : ""}${draft ? ` I'm looking at drafts/${draft}.` : ""}`
+      ? `Video: videos/${slug}.${style ? ` Style: ${style}.` : ""}${draft ? ` I'm looking at drafts/${draft}.` : ""}`
       : "";
     const prompt = `${ctx}\n\n${note.trim()}`.trim();
     const sys = [
