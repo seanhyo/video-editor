@@ -5,7 +5,7 @@ import { FONTS, presence, useStyle } from "./Style";
 import { COLOR } from "./tokens";
 
 /**
- * A small mono "the AI did this" tag: `cut 2.7s`, `n8n`, `prompt`.
+ * A small mono label on something in frame, e.g. `EXAMPLE`, `step 2`, `prompt`.
  * Optional outline box around something in frame, with its label on top.
  * Positions in px on the 1080x1920 canvas.
  */

@@ -5,16 +5,16 @@ import { FONTS, presence, useStyle } from "./Style";
 import { COLOR, SAFE } from "./tokens";
 
 /**
- * The hook in the first second. Desk: a black rounded panel with a white
+ * The hook in the first second. Face layout: a black rounded panel with a white
  * headline and a small line under it. Split: a big headline, with `punch`
- * set in serif italic caps.
+ * under it in the accent colour.
  */
 export const HookTitle: React.FC<{
   at?: number;
   until?: number;
   title: string;
   sub?: string;
-  /** desk: show a small accent dot before the last word of `sub` */
+  /** face: show a small accent dot before the last word of `sub` */
   dot?: boolean;
   /** split: the punch line under the title */
   punch?: string;
@@ -46,10 +46,11 @@ export const HookTitle: React.FC<{
           {punch ? (
             <div
               style={{
-                fontFamily: FONTS.serif,
-                fontStyle: "italic",
-                fontSize: h.size * 1.2,
-                textTransform: "uppercase",
+                fontFamily: FONTS.sans,
+                fontWeight: 800,
+                fontSize: h.size,
+                letterSpacing: "-0.04em",
+                color: COLOR.accent,
                 lineHeight: 1,
                 marginTop: 6,
               }}

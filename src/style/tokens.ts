@@ -1,7 +1,8 @@
 // Every visual value in every video comes from here. A video never sets its
-// own colours, fonts, sizes or easing: it picks a preset and composes the
+// own colours, fonts, sizes or easing: it picks a layout and composes the
 // components in src/style/. Change a value here and every video changes.
-// STYLE.md explains each value in words.
+// The house style is opuscar. STYLE.md explains each value in words.
+// To change the look, change it here and in STYLE.md, never inside one video.
 
 import { Easing } from "remotion";
 
@@ -29,7 +30,9 @@ export const COLOR = {
   ink: "#0B0B0C",
   paper: "#F5F4F0",
   white: "#FFFFFF",
-  accent: "#3B82F6", // the one accent, shared by both presets
+  accent: "#FF5A1F", // the one accent
+  highlight: "rgba(255,90,31,0.30)", // highlighter sweep behind a named thing
+  cardLineLight: "#E2E0DA", // white card border
   card: "#111214", // window cards
   cardLine: "#26282C",
   cardText: "#E8E6E1",
@@ -42,7 +45,6 @@ export const COLOR = {
 export const FONT_WEIGHTS = {
   sans: ["500", "700", "800"],
   mono: ["500"],
-  serif: ["400"],
 } as const;
 
 // ---------------------------------------------------------------- motion
@@ -75,7 +77,18 @@ export const ZOOM = {
 export const MOVE = {
   rise: 28, // cards rise this far as they enter
   scaleFrom: 0.94, // cards start at this scale
+  drop: 90, // cards drop in from this far above
 } as const;
+
+// opuscar timings, in frames.
+export const OPUSCAR = {
+  drop: 3, // a card dropping into the top half
+  sweep: 9, // the highlighter sweep
+  slide: 8, // the face frame sliding between full screen and split
+} as const;
+
+/** Read check: on-screen text stays up at least (non-space characters / cps) + pad seconds. */
+export const READ = { cps: 15, pad: 1.5 } as const;
 
 // ---------------------------------------------------------------- sound
 // Linear volumes for effects, relative to a voice mastered around -14 LUFS.
@@ -87,18 +100,19 @@ export const SFX_VOLUME = {
   hit: 0.34, // the hook, the big moment
 } as const;
 
-// ---------------------------------------------------------------- presets
+// ---------------------------------------------------------------- layouts
+// opuscar has two layouts: the face full screen, or proof on top and the face in a frame below.
 
-export type PresetName = "desk" | "split";
+export type PresetName = "face" | "split";
 
 export type Preset = {
   name: PresetName;
   caption: {
-    family: "sans";
     weight: number;
     size: number; // px
     color: string;
     upcoming: string; // words not yet said
+    lowercase: boolean;
     maxWords: number;
     maxChars: number;
     breakGap: number; // seconds of silence that end a phrase
@@ -107,13 +121,8 @@ export type Preset = {
     shadow: string; // legibility over footage, never a glow
     /** centre of the caption block, px from top */
     y: number;
-    emphasis: {
-      family: "serif" | "sans";
-      italic: boolean;
-      uppercase: boolean;
-      size: number;
-      color: string;
-    };
+    /** punch words */
+    emphasis: { color: string };
   };
   hook: { size: number; subSize: number; radius: number; padX: number; padY: number; y: number };
   card: { radius: number; width: number; titleSize: number; bodySize: number };
@@ -121,45 +130,45 @@ export type Preset = {
 };
 
 export const PRESETS: Record<PresetName, Preset> = {
-  // Full-frame phone footage. Talking to camera, stories, opinions.
-  desk: {
-    name: "desk",
+  // The face full screen: small bold lowercase words low on the frame, so the face carries the shot.
+  face: {
+    name: "face",
     caption: {
-      family: "sans",
-      weight: 700,
-      size: 66,
+      weight: 800,
+      size: 70,
       color: COLOR.white,
-      upcoming: "rgba(255,255,255,0.38)",
-      maxWords: 5,
-      maxChars: 26,
-      breakGap: 0.35,
-      lineHeight: 1.08,
-      letterSpacing: "-0.02em",
-      shadow: "0 2px 10px rgba(0,0,0,0.35)",
-      y: 1110,
-      emphasis: { family: "sans", italic: false, uppercase: false, size: 66, color: COLOR.accent },
+      upcoming: "rgba(255,255,255,0.25)",
+      lowercase: true,
+      maxWords: 2,
+      maxChars: 14,
+      breakGap: 0.2,
+      lineHeight: 1.05,
+      letterSpacing: "-0.03em",
+      shadow: "0 3px 14px rgba(0,0,0,0.45)",
+      y: 1212,
+      emphasis: { color: COLOR.accent },
     },
     hook: { size: 78, subSize: 38, radius: 36, padX: 52, padY: 30, y: SAFE.top + 24 },
-    card: { radius: 28, width: 900, titleSize: 30, bodySize: 32 },
+    card: { radius: 26, width: 950, titleSize: 28, bodySize: 30 },
     tag: { size: 26, radius: 10 },
   },
-  // Card or screenshot on top, face in a rounded frame below. Tutorials.
+  // Proof on top (cards, screenshots, numbers), big caption on the seam, face in a frame below.
   split: {
     name: "split",
     caption: {
-      family: "sans",
       weight: 800,
-      size: 104,
+      size: 100,
       color: COLOR.ink,
-      upcoming: "rgba(11,11,12,0)",
+      upcoming: "rgba(11,11,12,0.25)",
+      lowercase: false,
       maxWords: 3,
       maxChars: 16,
       breakGap: 0.25,
       lineHeight: 1.0,
-      letterSpacing: "-0.035em",
+      letterSpacing: "-0.04em",
       shadow: "none",
       y: 880,
-      emphasis: { family: "serif", italic: true, uppercase: true, size: 132, color: COLOR.ink },
+      emphasis: { color: COLOR.accent },
     },
     hook: { size: 112, subSize: 44, radius: 0, padX: 0, padY: 0, y: SAFE.top + 40 },
     card: { radius: 26, width: 950, titleSize: 28, bodySize: 30 },
@@ -170,24 +179,5 @@ export const PRESETS: Record<PresetName, Preset> = {
 export const SPLIT_LAYOUT = {
   background: COLOR.paper,
   cardArea: { top: SAFE.top, bottom: 800 }, // where the card/screenshot sits
-  face: { top: 960, radius: 56, side: 0 }, // rounded frame, bleeds off the bottom
-} as const;
-
-// ---------------------------------------------------------------- stage preset
-// The second look (STYLE.md "Preset: stage"). Shares COLOR.accent, ink, card and the fonts;
-// adds its own grounds, face-card boxes and wipe timing. Reference: videos/2026-11-26-style-extract-demo.
-
-export const STAGE = {
-  paper: "#F7F7F5", // white ground
-  grey: "#9A9A9A", // mono labels on white
-  line: "#E6E6E3", // card borders on white
-  // the face's three sizes; it moves between them with EASE.zoom in DUR_STAGE.shrink
-  face: {
-    full: { x: 0, y: 0, w: 1080, h: 1920, r: 0 },
-    card: { x: 65, y: 330, w: 430, h: 764, r: 44 }, // face left, graphic right
-    small: { x: 65, y: 990, w: 200, h: 260, r: 28 }, // graphic takes the frame; never a circle
-  },
-  wipe: 14, // frames for the circle wipe that flips white <-> black, only at a new section
-  accentDelay: 9, // frames the serif accent word lands after the rest of the line
-  shrink: 9, // frames for a face resize
+  face: { top: 960, radius: 56, side: 0, shift: -400 }, // rounded frame, bleeds off the bottom; shift moves the footage up so the head sits near its top
 } as const;

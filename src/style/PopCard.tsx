@@ -2,12 +2,13 @@ import React from "react";
 import { Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { Sfx, SoundCue } from "./Sfx";
 import { FONTS, presence, useStyle } from "./Style";
-import { COLOR, MOVE, SAFE } from "./tokens";
+import { COLOR, DUR, EASE, MOVE, OPUSCAR, SAFE } from "./tokens";
 
 /**
- * A dark window card that lands on a word: a screenshot, a logo, a number,
- * a few lines of text. `at` is the frame of the word it lands on.
- * `top` defaults to just under the safe top edge; never put it over the face.
+ * A window card that drops into the top half on a word: a screenshot, a logo,
+ * a number, a few lines of text. `at` is the frame of the word it lands on.
+ * Dark by default; `light` for a white card on paper. `top` defaults to just
+ * under the safe top edge; never put it over the face.
  */
 export const PopCard: React.FC<{
   at: number;
@@ -19,11 +20,14 @@ export const PopCard: React.FC<{
   big?: string;
   lines?: string[];
   top?: number;
+  light?: boolean;
   sound?: SoundCue;
-}> = ({ at, until, title, image, big, lines, top = SAFE.top + 20, sound }) => {
+}> = ({ at, until, title, image, big, lines, top = SAFE.top + 20, light, sound }) => {
   const frame = useCurrentFrame();
   const s = useStyle();
-  const p = presence(frame, at, until);
+  const drop = interpolate(frame, [at, at + OPUSCAR.drop], [0, 1], { easing: EASE.in, extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const p = Math.min(drop, presence(frame, at - DUR.enter, until));
+  const line = light ? COLOR.cardLineLight : COLOR.cardLine;
   if (frame < at) return <Sfx at={at} cue={sound} />;
 
   return (
@@ -35,14 +39,13 @@ export const PopCard: React.FC<{
           width: s.card.width,
           top,
           opacity: p,
-          translate: `0px ${(1 - p) * MOVE.rise}px`,
-          scale: interpolate(p, [0, 1], [MOVE.scaleFrom, 1]),
-          background: COLOR.card,
-          border: `2px solid ${COLOR.cardLine}`,
+          translate: `0px ${(1 - drop) * -MOVE.drop}px`,
+          background: light ? COLOR.white : COLOR.card,
+          border: `2px solid ${line}`,
           borderRadius: s.card.radius,
-          boxShadow: "0 24px 60px rgba(0,0,0,0.35)",
+          boxShadow: light ? "0 18px 50px rgba(20,20,20,0.10)" : "0 24px 60px rgba(0,0,0,0.35)",
           overflow: "hidden",
-          color: COLOR.cardText,
+          color: light ? COLOR.ink : COLOR.cardText,
         }}
       >
         <div
@@ -51,7 +54,7 @@ export const PopCard: React.FC<{
             alignItems: "center",
             gap: 12,
             padding: "20px 26px",
-            borderBottom: `2px solid ${COLOR.cardLine}`,
+            borderBottom: `2px solid ${line}`,
           }}
         >
           {COLOR.dots.map((d) => (
@@ -81,7 +84,7 @@ export const PopCard: React.FC<{
               fontSize: 150,
               letterSpacing: "-0.04em",
               lineHeight: 1,
-              color: COLOR.white,
+              color: light ? COLOR.ink : COLOR.white,
             }}
           >
             {big}

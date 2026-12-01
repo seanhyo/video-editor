@@ -14,12 +14,14 @@ const clean = (w: string) => w.toLowerCase().replace(/[^\p{L}\p{N}']/gu, "");
  * Captions for one cut. Put it inside the cut's <Sequence>, next to its footage.
  * `from` is the footage time (s) the sequence starts at (the cut's trim point),
  * so the words land on the frames they were said on.
- * `emphasize`: words to set as punch words (accent in desk, serif italic in split).
+ * `emphasize`: punch words, set in the accent colour.
+ * `delay`: frames to wait before showing (after the face frame slides, so it never sits on the face).
  */
-export const Captions: React.FC<{ words: Word[]; from: number; emphasize?: string[] }> = ({
+export const Captions: React.FC<{ words: Word[]; from: number; emphasize?: string[]; delay?: number }> = ({
   words,
   from,
   emphasize = [],
+  delay = 0,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -58,7 +60,7 @@ export const Captions: React.FC<{ words: Word[]; from: number; emphasize?: strin
   }, [words, c.breakGap, c.maxWords, c.maxChars]);
 
   const phrase = phrases.find((p) => t >= p.start && t < p.end);
-  if (!phrase) return null;
+  if (!phrase || frame < delay) return null;
 
   const startF = Math.round((phrase.start - from) * fps);
   const endF = Math.round((phrase.end - from) * fps);
@@ -84,6 +86,7 @@ export const Captions: React.FC<{ words: Word[]; from: number; emphasize?: strin
           letterSpacing: c.letterSpacing,
           color: c.color,
           textShadow: c.shadow,
+          textTransform: c.lowercase ? "lowercase" : "none",
         }}
       >
         {phrase.words.map((w, i) => {
@@ -94,25 +97,14 @@ export const Captions: React.FC<{ words: Word[]; from: number; emphasize?: strin
             extrapolateRight: "clamp",
           });
           const isEmph = emph.has(clean(w.word));
-          const e = c.emphasis;
-          const style: React.CSSProperties = isEmph
-            ? {
-                fontFamily: e.family === "serif" ? FONTS.serif : FONTS.sans,
-                fontStyle: e.italic ? "italic" : "normal",
-                fontWeight: e.family === "serif" ? 400 : c.weight,
-                textTransform: e.uppercase ? "uppercase" : "none",
-                fontSize: e.size,
-                letterSpacing: e.family === "serif" ? "-0.01em" : c.letterSpacing,
-                color: said ? e.color : c.upcoming,
-              }
-            : { color: said ? c.color : c.upcoming };
+          const style: React.CSSProperties = { color: said ? (isEmph ? c.emphasis.color : c.color) : c.upcoming };
           return (
             <span
               key={`${w.start}-${i}`}
               style={{
                 ...style,
                 display: "inline-block",
-                opacity: isSplit ? fill : 1,
+                opacity: said ? 0.25 + 0.75 * fill : 1,
                 marginRight: "0.24em",
               }}
             >

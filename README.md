@@ -43,8 +43,8 @@ phone file → prep (ingest + transcribe + find silences) → plan (you OK it) �
            → stills check → render + master → your notes → next draft
 ```
 
-The look is a neutral placeholder. Set your own in `src/style/tokens.ts`, or have Claude copy a reference Reel's
-style into a card in `styles/`.
+The default look is **opuscar**: proof on top, face below, warm paper and one orange accent (see `STYLE.md`).
+It's all in `src/style/tokens.ts`, so ask Claude to change it and every video follows.
 
 ## Credits
 

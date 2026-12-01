@@ -1,23 +1,20 @@
 import React, { createContext, useContext } from "react";
 import { loadFont as loadGeist } from "@remotion/google-fonts/Geist";
 import { loadFont as loadGeistMono } from "@remotion/google-fonts/GeistMono";
-import { loadFont as loadInstrumentSerif } from "@remotion/google-fonts/InstrumentSerif";
 import { interpolate } from "remotion";
 import { CANVAS, DUR, EASE, FONT_WEIGHTS, PRESETS, Preset, PresetName } from "./tokens";
 
 const sans = loadGeist("normal", { weights: [...FONT_WEIGHTS.sans], subsets: ["latin"] });
 const mono = loadGeistMono("normal", { weights: [...FONT_WEIGHTS.mono], subsets: ["latin"] });
-const serif = loadInstrumentSerif("italic", { weights: [...FONT_WEIGHTS.serif], subsets: ["latin"] });
 
 export const FONTS = {
   sans: sans.fontFamily,
   mono: mono.fontFamily,
-  serif: serif.fontFamily,
 } as const;
 
-const StyleContext = createContext<Preset>(PRESETS.desk);
+const StyleContext = createContext<Preset>(PRESETS.face);
 
-/** Wrap a whole video in this. The preset is the only style choice a video makes. */
+/** Wrap each cut in this with its layout (`face` or `split`). The layout is the only style choice a video makes. */
 export const Style: React.FC<{ preset: PresetName; children: React.ReactNode }> = ({ preset, children }) => (
   <StyleContext.Provider value={PRESETS[preset]}>{children}</StyleContext.Provider>
 );
