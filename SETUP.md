@@ -35,7 +35,7 @@ If a step fails, read the error, fix it, and re-run the script.
 1. Tell the user to restart Claude Code in the editor folder (`cd ~/Desktop/editor && claude`) so the new
    skills and the earshot sound server load.
 2. Start Edit Studio with `npm run ui` and give them http://localhost:4321.
-3. Point them to `USAGE.md` and tell them how to start: film a vertical talking-head clip, then say
+3. Point them to the "Use it" section of `README.md` and tell them how to start: film a vertical talking-head clip, then say
    "edit this: <path to the file>".
 
 ## Troubleshooting

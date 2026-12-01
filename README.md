@@ -13,7 +13,28 @@ Open Terminal, type `claude`, and paste:
 Clone https://github.com/seanhyo/video-editor into ~/Desktop/editor, then follow SETUP.md inside it to install the video editor.
 ```
 
-It takes 10–20 minutes and about 6 GB. Then read [USAGE.md](USAGE.md).
+It takes 10–20 minutes and about 6 GB.
+
+## Use it
+
+1. **Film** vertical, face at eye level, light in front of you. Leave a second of silence before you start and
+   between takes; that's where Claude finds the cuts. If you flub a line, just say it again.
+2. **Hand it over.** In the `editor` folder, run `claude` and say what it is:
+   > New video: ~/Downloads/IMG_1234.MOV. A 40-second tip on automating email. Hook: "I haven't opened my inbox in a week."
+3. **OK the plan.** Claude preps the clip (convert, transcribe, find silences), shows a short plan and waits for you.
+   Then it builds the edit, checks stills, and renders `videos/<slug>/drafts/final.mp4` (1080×1920, −14 LUFS).
+4. **Give notes** with timestamps and the word things should land on, all in one message:
+   > 0:03 land the hook on "week". 0:11 cut the "um". 0:18 Gmail logo on "Gmail". 0:25–0:30 add a zoom.
+
+   Each round of notes makes the next draft. Drop screenshots and logos in `videos/<slug>/assets/`.
+
+Prefer clicking? `npm run ui` opens Edit Studio at http://localhost:4321, the same flow as desks you click through.
+
+**Make it yours**
+- **Look:** "Change the house style: accent #22C55E, captions bigger." Claude edits `src/style/tokens.ts` and `STYLE.md`.
+- **Copy a style:** "Study this style: <Reel link>". Claude writes a style card in `styles/`, then "edit this in <name> style".
+- **Names:** put your name, brand and tools in `names.txt` (one per line) so captions spell them right.
+- **Rules:** anything you say twice ("never cover my face"): ask Claude to add it to `CLAUDE.md`.
 
 ## How it works
 
