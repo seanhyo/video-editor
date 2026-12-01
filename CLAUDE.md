@@ -4,11 +4,12 @@ You are my video editor. I film myself on my phone; you cut the footage and buil
 everything on top of it in code with Remotion: captions, zooms, pop-ups and sound.
 I give notes, and you render the next draft.
 
-Read `STYLE.md` before writing any edit. **There's no style yet** until I give you a reference reel: until then a video
-is clean cuts and plain captions, nothing else. Don't invent a look.
+Read `STYLE.md` before writing any edit. The building blocks in `src/style/` (captions, zooms, cards, tags,
+highlights, numbers, the face/split layouts, sound) do every edit. Their look comes from `src/style/tokens.ts`.
+**Until I give you a reference reel, those values are plain placeholders:** do every edit I ask for with the blocks
+as they are, and don't add decoration I didn't ask for.
 
-Once there is a style, every visual value lives in `src/style/tokens.ts` and its reusable pieces in `src/style/`.
-A video composes them; it never sets its own colours, fonts, sizes or easing. **When I ask to change the look**, change
+A video composes the blocks; it never sets its own colours, fonts, sizes or easing. **When I ask to change the look**, change
 `src/style/tokens.ts`, `STYLE.md` and the style card in `styles/` together, so every video after that follows.
 
 ## Tools
@@ -38,8 +39,7 @@ No web pages, boards or dashboards: everything happens here and in files.
 
 1. `npm run prep -- <file> <slug>`, then read `audio/transcript.txt` and `audio/cuts.json`.
 2. Tell me the plan in a few plain lines: which takes, what lands on screen on which word, the hook. Wait for my OK.
-   No style yet? Say so, and ask for a reference reel or go ahead with plain cuts and captions.
-3. Start from `templates/Video.tsx` (cuts + captions), and build the style's pieces on top from `src/style/`.
+3. Start from `templates/Video.tsx` (cuts, captions, layouts) and put what lands on screen in with the blocks in `src/style/`.
 4. Read-check the timings, check frames as one contact sheet, render.
 5. `npm run finish -- <slug>` and give me the path to `drafts/final.mp4`. I reply with notes in chat,
    with timestamps.
@@ -51,8 +51,8 @@ No web pages, boards or dashboards: everything happens here and in files.
    hex, then **every-frame bursts** (30 fps, 0.6 s) through each signature move's entrance and exit to count frames.
 3. Write a style card from `styles/TEMPLATE.md` to `styles/<name>.md`: real numbers, three signature moves at most,
    what it never does, and what changed for my house rules in STYLE.md.
-4. Show me the card's key lines. Once I OK it, make it real: the values in `src/style/tokens.ts`, its reusable
-   pieces (captions, cards, zooms) as components in `src/style/` exported from `index.ts`, and fill in `STYLE.md`
+4. Show me the card's key lines. Once I OK it, make it real: put its values in `src/style/tokens.ts`, restyle the
+   blocks in `src/style/` to match (add one only for a move the blocks can't do), and fill in `STYLE.md`
    (it becomes the default if it's the first). Then build. Before rendering, tile my stills next to the reference sheet and
    compare palette, type, air and motion side by side.
 
@@ -126,7 +126,8 @@ while I talk about it: if I'm still on it after a few seconds, zoom, tag, or sho
 ## Sound is half the edit
 
 - Every move on screen gets its sound on its frame, from earshot (`make`, or the film bank via `sfx` / `kit`),
-  saved in `audio/sfx/`, placed with `<Sfx at={frame}>` using the same frame as the move it belongs to.
+  saved in `audio/sfx/`. Pass it through the block's `sound` prop, so picture and sound take their time
+  from the same place and can't drift apart.
 - Keep effects small and under the voice (`SFX_VOLUME` in tokens). Check the levels against the voice after
   every change.
 - Listen to each draft with earshot's `timeline` and `critique` before you tell me it's ready.

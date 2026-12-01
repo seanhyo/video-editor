@@ -139,7 +139,7 @@ function state() {
     .reverse();
   const styles = STYLES.map((s) => {
     const f = path.join(ROOT, "styles", `${s}.md`);
-    if (s === "plain") return { name: s, line: "Clean cuts and plain captions. Fetch a reference reel below to make a style." };
+    if (s === "plain") return { name: s, line: "Plain placeholder look. Fetch a reference reel below to make a style." };
     const md = existsSync(f) ? readFileSync(f, "utf8") : "";
     return { name: s, line: (md.match(/\*\*In one sentence:\*\*\s*([\s\S]+?)(\n\s*\n|\n\*\*|$)/)?.[1] || "").replace(/\s+/g, " ").trim() };
   });

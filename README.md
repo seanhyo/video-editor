@@ -43,8 +43,8 @@ phone file → prep (ingest + transcribe + find silences) → plan (you OK it) �
            → stills check → render + master → your notes → next draft
 ```
 
-It starts with no style: clean cuts and plain captions. Give Claude a reference reel and it builds that look
-(`STYLE.md`, `src/style/tokens.ts`), so every video after follows it.
+Captions, zooms, cards, tags, highlights, number graphics and sound all work from day one, in a plain placeholder look.
+Give Claude a reference reel and it restyles them to match (`STYLE.md`, `src/style/tokens.ts`), so every video after follows it.
 
 ## Credits
 
