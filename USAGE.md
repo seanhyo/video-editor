@@ -10,7 +10,7 @@ building your own look. Install first with [SETUP.md](SETUP.md).
 - **Claude Code is the editor.** There's no timeline app. Claude writes the edit as code (Remotion) and renders it to an MP4.
 - **You direct in plain English.** For example: "cut the second take", "zoom on 'free'", "put the logo on 'Notion'", "louder whoosh at 0:12".
 - **Everything is a file.** Each video lives in its own folder under `videos/<slug>/`, so any version can be rebuilt, compared or tweaked.
-- **The rules live in files too.** `AGENTS.md` (workflow), `STYLE.md` + `src/style/tokens.ts` (look).
+- **The rules live in files too.** `CLAUDE.md` (workflow), `STYLE.md` + `src/style/tokens.ts` (look).
   When you change them, every future video follows.
 
 You can work in two ways. They do the same thing, so use whichever you like:
@@ -65,7 +65,7 @@ notes in one message.
 | Desk | What happens there | Your job |
 |---|---|---|
 | 01 Intake | Drop the phone file, or paste a link | Name the video |
-| 02 Transcript | Transcript and silences appear | Fix misheard names (also add them to `names.txt`) |
+| 02 Transcript | Transcript and silences appear | Fix misheard names (also add them to `names.txt`, one per line; create it if it's missing) |
 | 03 Style | Pick a style card from `styles/` | Choose the look |
 | 04 Cutout | The person is cut out of the footage (needed for anything placed behind you) | Run it, or skip if the style doesn't need it |
 | 05 Edit | Notes go to Claude (`claude -p`), which writes the edit | Describe the video, then give notes |
@@ -97,7 +97,7 @@ The Intake desk also has a **yt-dlp** box for downloading reference videos.
 **Tips**
 - Name the **word**, not just the second: everything in the editor lands on spoken words.
 - Ask for **one change per note line**. Claude handles many lines at once.
-- If something keeps coming back wrong, ask Claude to **write it as a rule in `AGENTS.md` or `STYLE.md`**. Then it sticks for every video.
+- If something keeps coming back wrong, ask Claude to **write it as a rule in `CLAUDE.md` or `STYLE.md`**. Then it sticks for every video.
 
 ---
 
@@ -127,10 +127,10 @@ your voice and listens to each draft (`timeline`, `critique`) before calling it 
 
    Claude downloads it, measures its colours, type and motion frame by frame, and writes a style card in
    `styles/<name>.md`. Then: "edit my next video in `<name>` style". The card appears in Edit Studio's Style desk.
-3. **Make it the default:** "Make `<name>` the default style": Claude updates `AGENTS.md`.
-4. **Your words:** add your name, brand and tools to `names.txt` so the captions spell them right.
+3. **Make it the default:** "Make `<name>` the default style": Claude updates `CLAUDE.md`.
+4. **Your words:** add your name, brand and tools to `names.txt` (create it in the editor folder, one per line) so the captions spell them right.
 5. **Your rules:** anything you say twice ("never cover my face", "no emojis", "hook in under 2 s") goes into
-   `AGENTS.md`.
+   `CLAUDE.md`.
 
 ---
 

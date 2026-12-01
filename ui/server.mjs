@@ -12,6 +12,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PORT = Number(process.env.PORT || 4321);
 const VIDEOS = path.join(ROOT, "videos");
+mkdirSync(VIDEOS, { recursive: true });
 const SLUG = /^[a-z0-9][a-z0-9-]{2,80}$/;
 const NAME = /^[a-z0-9][a-z0-9-]{0,40}$/;
 const STYLES = existsSync(path.join(ROOT, "styles")) ? readdirSync(path.join(ROOT, "styles")).filter((f) => f.endsWith(".md") && f !== "TEMPLATE.md").map((f) => f.slice(0, -3)) : [];
@@ -270,7 +271,7 @@ const JOBS = {
     const prompt = `${ctx}\n\n${note.trim()}`.trim();
     const sys = [
       "You are running headless from Edit Studio, a local page; the user can't answer questions mid-task, so make sensible choices and say what you chose.",
-      "Follow AGENTS.md, STYLE.md and the style card. When the change needs a new draft, render it with `npm run finish -- <slug> <composition>`, then",
+      "Follow CLAUDE.md, STYLE.md and the style card. When the change needs a new draft, render it with `npm run finish -- <slug> <composition>`, then",
       "move drafts/final.mp4 to the next drafts/vN-<short-name>.mp4 and put the approved cut back as final.mp4 (copy the vN it came from, check with cmp).",
       "End with three short lines: what changed, the new draft's file name, anything to look at.",
     ].join(" ");
