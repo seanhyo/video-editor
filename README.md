@@ -17,6 +17,11 @@ It takes 10–20 minutes and about 6 GB.
 
 ## Use it
 
+0. **Give it your style (once).** Find a Reel whose editing you want to copy and paste the link:
+   > Study this style: https://www.instagram.com/reel/…
+
+   Claude downloads it, measures its captions, colours, fonts, cards, zooms, pace and sound, and shows you a style card.
+   Once you OK it, every video is edited in that look. Skip this and videos come out in a plain placeholder look.
 1. **Film** vertical, face at eye level, light in front of you. Leave a second of silence before you start and
    between takes; that's where Claude finds the cuts. If you flub a line, just say it again.
 2. **Hand it over.** In the `editor` folder, run `claude` and say what it is:
@@ -31,8 +36,8 @@ It takes 10–20 minutes and about 6 GB.
 Prefer clicking? `npm run ui` opens Edit Studio at http://localhost:4321, the same flow as desks you click through.
 
 **Make it yours**
-- **Style:** "Study this style: <Reel link>". Claude measures the reel, writes a style card in `styles/`, and builds
-  the look into `src/style/`. Every video after that uses it. Tweak it any time: "captions bigger", "accent green".
+- **Tweak the style** any time: "captions bigger", "accent green". Or study another Reel for a second style, then
+  "edit this in <name> style".
 - **Names:** put your name, brand and tools in `names.txt` (one per line) so captions spell them right.
 - **Rules:** anything you say twice ("never cover my face"): ask Claude to add it to `CLAUDE.md`.
 

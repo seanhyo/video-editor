@@ -37,6 +37,8 @@ A video composes the blocks; it never sets its own colours, fonts, sizes or easi
 
 No web pages, boards or dashboards: everything happens here and in files.
 
+0. **No style yet** (no card in `styles/` besides `TEMPLATE.md`)? Ask once for a reference Reel before planning.
+   If I don't have one, carry on in the placeholder look.
 1. `npm run prep -- <file> <slug>`, then read `audio/transcript.txt` and `audio/cuts.json`.
 2. Tell me the plan in a few plain lines: which takes, what lands on screen on which word, the hook. Wait for my OK.
 3. Start from `templates/Video.tsx` (cuts, captions, layouts) and put what lands on screen in with the blocks in `src/style/`.
