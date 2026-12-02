@@ -31,7 +31,7 @@ run("npx", ["remotion", "render", "src/index.ts", id, render, "--log=error", ...
 
 const LIB = path.resolve("tools/lemo-opuscar");
 if (existsSync(path.join(LIB, "core/render/mux.sh"))) {
-  console.log("— master (opuscar mux.sh)");
+  console.log("— master (lemo-opuscar mux.sh)");
   run("ffmpeg", ["-hide_banner", "-loglevel", "error", "-nostdin", "-y", "-i", render, "-vn", "-c:a", "pcm_s24le", "-ar", "48000", mix]);
   run("sh", ["core/render/mux.sh", render, mix, final, "30", "0"], { cwd: LIB, env: { ...process.env, LIB, LEMO_COLOR: "bt709" } });
   rmSync(mix);
