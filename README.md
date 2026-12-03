@@ -51,11 +51,23 @@ phone file → prep (ingest + transcribe + find silences) → plan (you OK it) �
 Captions, zooms, cards, tags, highlights, number graphics and sound all work from day one, in a plain placeholder look.
 Give Claude a reference reel and it restyles them to match (`STYLE.md`, `src/style/tokens.ts`), so every video after follows it.
 
-## Credits
+## What it installs
 
-- [Remotion](https://www.remotion.dev): free for individuals and small companies; larger companies need a
-  [company licence](https://www.remotion.dev/license).
-- Installed at setup from their own repos: [earshot](https://github.com/Leonxlnx/earshot),
-  [lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar), [remotion-dev/skills](https://github.com/remotion-dev/skills)
-  and [anthropics/skills](https://github.com/anthropics/skills).
-- Transcription: [faster-whisper](https://github.com/SYSTRAN/faster-whisper). Cutout: [MediaPipe](https://github.com/google-ai-edge/mediapipe).
+| Dependency | What it does here |
+|---|---|
+| [Claude Code](https://claude.com/claude-code) | the editor you talk to: plans the cut, writes the edit, checks frames, renders |
+| [Remotion](https://www.remotion.dev) + React | builds the video in code: captions, zooms, cards, layouts, then renders the MP4 frame by frame |
+| [ffmpeg](https://ffmpeg.org) | converts phone footage (HDR, variable frame rate) to clean 30 fps, finds silences, makes contact sheets |
+| Google Chrome | Remotion draws each frame in it |
+| [faster-whisper](https://github.com/SYSTRAN/faster-whisper) | transcribes your voice with a time for every word, so captions and graphics land on the word |
+| [MediaPipe](https://github.com/google-ai-edge/mediapipe) + OpenCV | cuts you out of the background, for styles that put graphics behind you |
+| [yt-dlp](https://github.com/yt-dlp/yt-dlp) | downloads the reference Reel you want to copy |
+| [earshot](https://github.com/Leonxlnx/earshot) | makes the sound effects, and lets Claude listen to a draft |
+| [lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) | final mastering: voice to −14 LUFS (Instagram's loudness) with a peak limiter |
+| [remotion-dev/skills](https://github.com/remotion-dev/skills), [anthropics/skills](https://github.com/anthropics/skills) (frontend-design) | Remotion and design know-how for Claude |
+| Node.js 22, Python 3.12, uv, Homebrew | run all of the above |
+
+Each comes from its own project and keeps its own licence. Remotion is free for individuals and small companies;
+larger companies need a [company licence](https://www.remotion.dev/license).
+
+MIT licence for this repo's own code.
